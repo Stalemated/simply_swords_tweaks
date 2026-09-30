@@ -34,16 +34,16 @@ side = "BOTH"
 [[dependencies.simply_swords_tweaks]]
 modId = "s_lib"
 mandatory = true
-versionRange = "[3.0.0,)"
+versionRange = "[3.0.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.simply_swords_tweaks]]
 modId = "yet_another_config_lib_v3"
-mandatory = true
+mandatory = false
 versionRange = "[3.6.6,)"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"
 
 [[dependencies.simply_swords_tweaks]]
 modId = "simplyswords"
