@@ -7,8 +7,8 @@ import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 import java.util.function.Function;
 
@@ -18,7 +18,7 @@ public class SSTConfigScreen {
         boolean canEdit = ClientConfigPermissions.OP_OR_SP.get();
 
         return YetAnotherConfigLib.createBuilder()
-                .title(Text.translatable("sst.config_screen.title"))
+                .title(Component.translatable("sst.config_screen.title"))
                 .category(createBattleStandardsCategory(canEdit))
                 .category(createBugFixesCategory(canEdit))
                 .category(createCompatibilityCategory(canEdit))
@@ -28,8 +28,8 @@ public class SSTConfigScreen {
 
     private static ConfigCategory createBattleStandardsCategory(boolean canEdit) {
         return ConfigCategory.createBuilder()
-                .name(Text.translatable("sst.category.battle_standards"))
-                .tooltip(Text.translatable("sst.category.battle_standards.desc"))
+                .name(Component.translatable("sst.category.battle_standards"))
+                .tooltip(Component.translatable("sst.category.battle_standards.desc"))
                 .group(getGeneralGroup(canEdit))
                 .group(getGaleforceGroup(canEdit))
                 .group(getAbyssalStandardGroup(canEdit))
@@ -40,7 +40,7 @@ public class SSTConfigScreen {
 
     private static OptionGroup getGeneralGroup(boolean canEdit) {
         return OptionGroup.createBuilder()
-                .name(Text.translatable("sst.group.banner_general"))
+                .name(Component.translatable("sst.group.banner_general"))
                 .option(createBooleanOption(
                         "banner_healing_allowed",
                         canEdit,
@@ -52,7 +52,7 @@ public class SSTConfigScreen {
 
     private static OptionGroup getGaleforceGroup(boolean canEdit) {
         return OptionGroup.createBuilder()
-                .name(Text.translatable("sst.group.galeforce"))
+                .name(Component.translatable("sst.group.galeforce"))
                 .option(createIntOption(
                         "galeforce_haste_amplifier",
                         canEdit, 0, 15, 1,
@@ -82,7 +82,7 @@ public class SSTConfigScreen {
 
     private static OptionGroup getAbyssalStandardGroup(boolean canEdit) {
         return OptionGroup.createBuilder()
-                .name(Text.translatable("sst.group.abyssal_standard"))
+                .name(Component.translatable("sst.group.abyssal_standard"))
                 .option(createIntOption(
                         "abyssal_standard_haste_amplifier",
                         canEdit, 0, 15, 1,
@@ -118,7 +118,7 @@ public class SSTConfigScreen {
 
     private static OptionGroup getSunfireGroup(boolean canEdit) {
         return OptionGroup.createBuilder()
-                .name(Text.translatable("sst.group.sunfire"))
+                .name(Component.translatable("sst.group.sunfire"))
                 .option(createIntOption(
                         "sunfire_aoe_radius",
                         canEdit, 1, 32, 1,
@@ -136,7 +136,7 @@ public class SSTConfigScreen {
 
     private static OptionGroup getNullificationGroup(boolean canEdit) {
         return OptionGroup.createBuilder()
-                .name(Text.translatable("sst.group.nullification"))
+                .name(Component.translatable("sst.group.nullification"))
                 .option(createIntOption(
                         "nullification_aoe_radius",
                         canEdit, 1, 32, 1,
@@ -160,8 +160,8 @@ public class SSTConfigScreen {
 
     private static ConfigCategory createBugFixesCategory(boolean canEdit) {
         return ConfigCategory.createBuilder()
-                .name(Text.translatable("sst.category.bug_fixes"))
-                .tooltip(Text.translatable("sst.category.bug_fixes.desc"))
+                .name(Component.translatable("sst.category.bug_fixes"))
+                .tooltip(Component.translatable("sst.category.bug_fixes.desc"))
                 .option(createBooleanOption(
                         "fix_status_effect_stacking",
                         canEdit,
@@ -185,8 +185,8 @@ public class SSTConfigScreen {
 
     private static ConfigCategory createCompatibilityCategory(boolean canEdit) {
         return ConfigCategory.createBuilder()
-                .name(Text.translatable("sst.category.compatibility"))
-                .tooltip(Text.translatable("sst.category.compatibility.desc"))
+                .name(Component.translatable("sst.category.compatibility"))
+                .tooltip(Component.translatable("sst.category.compatibility.desc"))
                 .option(createBooleanOption(
                         "rebalance_compat_enabled",
                         canEdit,
@@ -199,10 +199,10 @@ public class SSTConfigScreen {
     private static Option<Integer> createIntOption(String configKey, boolean canEdit, int min, int max, int step, Function<SSTConfig, Integer> getter, int defaultValue) {
         String langKey = "sst.option." + configKey.replace('.', '_');
         return Option.<Integer>createBuilder()
-                .name(Text.translatable(langKey))
+                .name(Component.translatable(langKey))
                 .description(OptionDescription.of(
-                        Text.translatable(langKey + ".desc"),
-                        canEdit ? Text.empty() : Text.translatable("sst.config_screen.op_required")
+                        Component.translatable(langKey + ".desc"),
+                        canEdit ? Component.empty() : Component.translatable("sst.config_screen.op_required")
                 ))
                 .binding(
                         defaultValue,
@@ -217,10 +217,10 @@ public class SSTConfigScreen {
     private static Option<Float> createFloatOption(String configKey, boolean canEdit, float min, float max, float step, Function<SSTConfig, Float> getter, float defaultValue) {
         String langKey = "sst.option." + configKey.replace('.', '_');
         return Option.<Float>createBuilder()
-                .name(Text.translatable(langKey))
+                .name(Component.translatable(langKey))
                 .description(OptionDescription.of(
-                        Text.translatable(langKey + ".desc"),
-                        canEdit ? Text.empty() : Text.translatable("sst.config_screen.op_required")
+                        Component.translatable(langKey + ".desc"),
+                        canEdit ? Component.empty() : Component.translatable("sst.config_screen.op_required")
                 ))
                 .binding(
                         defaultValue,
@@ -235,10 +235,10 @@ public class SSTConfigScreen {
     private static Option<Boolean> createBooleanOption(String configKey, boolean canEdit, Function<SSTConfig, Boolean> getter, boolean defaultValue) {
         String langKey = "sst.option." + configKey.replace('.', '_');
         return Option.<Boolean>createBuilder()
-                .name(Text.translatable(langKey))
+                .name(Component.translatable(langKey))
                 .description(OptionDescription.of(
-                        Text.translatable(langKey + ".desc"),
-                        canEdit ? Text.empty() : Text.translatable("sst.config_screen.op_required")
+                        Component.translatable(langKey + ".desc"),
+                        canEdit ? Component.empty() : Component.translatable("sst.config_screen.op_required")
                 ))
                 .binding(
                         defaultValue,

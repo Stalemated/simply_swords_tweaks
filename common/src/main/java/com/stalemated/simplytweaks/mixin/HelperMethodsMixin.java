@@ -1,8 +1,8 @@
 package com.stalemated.simplytweaks.mixin;
 
 import com.stalemated.simplytweaks.fixes.StackingStatusEffectFixer;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.LivingEntity;
 import net.sweenus.simplyswords.effect.instance.SimplySwordsStatusEffectInstance;
 import net.sweenus.simplyswords.util.HelperMethods;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,12 +18,12 @@ public abstract class HelperMethodsMixin {
             method = "incrementStatusEffect",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/entity/LivingEntity;addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;)Z",
+                    target = "Lnet/minecraft/world/entity/LivingEntity;addEffect(Lnet/minecraft/world/effect/MobEffectInstance;)Z",
                     ordinal = 0
             ),
             cancellable = true
     )
-    private static void sst$fixHigherEffects(LivingEntity livingEntity, StatusEffect statusEffect, int duration, int amplifier, int amplifierMax, CallbackInfo ci) {
+    private static void sst$fixHigherEffects(LivingEntity livingEntity, MobEffect statusEffect, int duration, int amplifier, int amplifierMax, CallbackInfo ci) {
         if (StackingStatusEffectFixer.handleIncrementStatusEffect(livingEntity, statusEffect, duration, amplifierMax)) {
             ci.cancel();
         }
@@ -33,12 +33,12 @@ public abstract class HelperMethodsMixin {
             method = "incrementSimplySwordsStatusEffect",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/entity/LivingEntity;addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;)Z",
+                    target = "Lnet/minecraft/world/entity/LivingEntity;addEffect(Lnet/minecraft/world/effect/MobEffectInstance;)Z",
                     ordinal = 0
             ),
             cancellable = true
     )
-    private static void sst$fixHigherSimplySwordsEffects(LivingEntity livingEntity, StatusEffect statusEffect, int duration, int amplifier, int amplifierMax, CallbackInfoReturnable<SimplySwordsStatusEffectInstance> cir) {
+    private static void sst$fixHigherSimplySwordsEffects(LivingEntity livingEntity, MobEffect statusEffect, int duration, int amplifier, int amplifierMax, CallbackInfoReturnable<SimplySwordsStatusEffectInstance> cir) {
         SimplySwordsStatusEffectInstance status = StackingStatusEffectFixer.handleIncrementSimplySwordsStatusEffect(livingEntity, statusEffect, duration, amplifierMax);
         if (status != null) {
             cir.setReturnValue(status);

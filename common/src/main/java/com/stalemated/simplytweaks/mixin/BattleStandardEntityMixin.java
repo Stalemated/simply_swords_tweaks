@@ -38,11 +38,11 @@ public abstract class BattleStandardEntityMixin {
     @ModifyArg(
             method = "baseTick",
             slice = @Slice(
-                    from = @At(value = "FIELD", target = "Lnet/minecraft/entity/effect/StatusEffects;STRENGTH:Lnet/minecraft/entity/effect/StatusEffect;", opcode = Opcodes.GETSTATIC)
+                    from = @At(value = "FIELD", target = "Lnet/minecraft/world/effect/MobEffects;DAMAGE_BOOST:Lnet/minecraft/world/effect/MobEffect;", opcode = Opcodes.GETSTATIC)
             ),
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/entity/effect/StatusEffectInstance;<init>(Lnet/minecraft/entity/effect/StatusEffect;II)V",
+                    target = "Lnet/minecraft/world/effect/MobEffectInstance;<init>(Lnet/minecraft/world/effect/MobEffect;II)V",
                     ordinal = 0
             ),
             index = 2

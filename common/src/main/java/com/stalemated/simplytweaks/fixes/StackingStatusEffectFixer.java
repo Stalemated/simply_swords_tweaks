@@ -2,39 +2,39 @@ package com.stalemated.simplytweaks.fixes;
 
 import com.stalemated.simplytweaks.config.ConfigManager;
 import com.stalemated.simplytweaks.config.SSTConfig;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.sweenus.simplyswords.effect.instance.SimplySwordsStatusEffectInstance;
 
 public final class StackingStatusEffectFixer {
 
     private StackingStatusEffectFixer() {}
 
-    public static boolean handleIncrementStatusEffect(LivingEntity livingEntity, StatusEffect statusEffect, int duration, int amplifierMax) {
+    public static boolean handleIncrementStatusEffect(LivingEntity livingEntity, MobEffect statusEffect, int duration, int amplifierMax) {
         SSTConfig config = ConfigManager.getActiveConfig();
         if (config != null && !config.fix_status_effect_stacking) {
             return false;
         }
 
-        StatusEffectInstance current = livingEntity.getStatusEffect(statusEffect);
+        MobEffectInstance current = livingEntity.getEffect(statusEffect);
         if (current == null) return false;
 
         int currentDuration = current.getDuration();
-        livingEntity.addStatusEffect(new StatusEffectInstance(
+        livingEntity.addEffect(new MobEffectInstance(
                 statusEffect, Math.max(currentDuration, duration), amplifierMax, false, false, true
         ));
 
         return true;
     }
 
-    public static SimplySwordsStatusEffectInstance handleIncrementSimplySwordsStatusEffect(LivingEntity livingEntity, StatusEffect statusEffect, int duration, int amplifierMax) {
+    public static SimplySwordsStatusEffectInstance handleIncrementSimplySwordsStatusEffect(LivingEntity livingEntity, MobEffect statusEffect, int duration, int amplifierMax) {
         SSTConfig config = ConfigManager.getActiveConfig();
         if (config != null && !config.fix_status_effect_stacking) {
             return null;
         }
 
-        StatusEffectInstance current = livingEntity.getStatusEffect(statusEffect);
+        MobEffectInstance current = livingEntity.getEffect(statusEffect);
         if (current == null) return null;
 
         int currentDuration = current.getDuration();
@@ -42,7 +42,7 @@ public final class StackingStatusEffectFixer {
                 statusEffect, Math.max(currentDuration, duration), amplifierMax, false, false, true
         );
 
-        livingEntity.addStatusEffect(statusReturn);
+        livingEntity.addEffect(statusReturn);
         return statusReturn;
     }
 }

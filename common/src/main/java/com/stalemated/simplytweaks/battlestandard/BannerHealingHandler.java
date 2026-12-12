@@ -2,7 +2,7 @@ package com.stalemated.simplytweaks.battlestandard;
 
 import com.stalemated.simplytweaks.config.ConfigManager;
 import com.stalemated.simplytweaks.config.SSTConfig;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.sweenus.simplyswords.entity.BattleStandardDarkEntity;
 import net.sweenus.simplyswords.entity.BattleStandardEntity;
 

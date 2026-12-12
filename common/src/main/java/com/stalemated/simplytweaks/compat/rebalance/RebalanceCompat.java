@@ -5,15 +5,15 @@ import com.stalemated.simplytweaks.config.ConfigManager;
 import com.stalemated.simplytweaks.config.SSTConfig;
 import elocindev.rebalance.ReBalance;
 import elocindev.rebalance.config.ReBalanceConfig;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 public final class RebalanceCompat {
 
     private RebalanceCompat() {}
 
     public static float modifyDamage(LivingEntity entity, float originalAmount, float damage) {
-        if (!(entity instanceof PlayerEntity)) return damage;
+        if (!(entity instanceof Player)) return damage;
 
         if (!BattleStandardCombatContext.isBannerDamage()) return damage;
 

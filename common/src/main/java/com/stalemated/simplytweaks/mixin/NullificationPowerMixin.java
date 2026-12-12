@@ -1,10 +1,10 @@
 package com.stalemated.simplytweaks.mixin;
 
 import com.stalemated.simplytweaks.netherfused.NullificationCooldownManager;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.sweenus.simplyswords.power.powers.NullificationPower;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,21 +17,21 @@ public abstract class NullificationPowerMixin {
             method = "postHit",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/entity/LivingEntity;hasStatusEffect(Lnet/minecraft/entity/effect/StatusEffect;)Z"
+                    target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/world/effect/MobEffect;)Z"
             )
     )
-    private boolean sst$redirectHasStatusEffect(LivingEntity attacker, StatusEffect effect) {
-        return NullificationCooldownManager.isCoolingDown(attacker, effect);
+    private boolean sst$redirectHasStatusEffect(LivingEntity attacker, MobEffect mobEffect) {
+        return NullificationCooldownManager.isCoolingDown(attacker, mobEffect);
     }
 
     @Redirect(
             method = "postHit",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/entity/LivingEntity;addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;Lnet/minecraft/entity/Entity;)Z"
+                    target = "Lnet/minecraft/world/entity/LivingEntity;addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z"
             )
     )
-    private boolean sst$redirectAddStatusEffect(LivingEntity attacker, StatusEffectInstance effect, Entity source) {
-        return NullificationCooldownManager.applyCooldown(attacker, effect, source);
+    private boolean sst$redirectAddStatusEffect(LivingEntity attacker, MobEffectInstance mobEffectInstance, Entity entity) {
+        return NullificationCooldownManager.applyCooldown(attacker, mobEffectInstance, entity);
     }
 }

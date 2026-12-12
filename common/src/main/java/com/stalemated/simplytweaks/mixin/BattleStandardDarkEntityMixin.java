@@ -33,7 +33,7 @@ public abstract class BattleStandardDarkEntityMixin {
             method = "baseTick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/sweenus/simplyswords/util/HelperMethods;incrementStatusEffect(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/effect/StatusEffect;III)V"
+                    target = "Lnet/sweenus/simplyswords/util/HelperMethods;incrementStatusEffect(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/effect/MobEffect;III)V"
             ),
             index = 4
     )
@@ -69,7 +69,7 @@ public abstract class BattleStandardDarkEntityMixin {
             method = "baseTick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/sweenus/simplyswords/util/HelperMethods;incrementSimplySwordsStatusEffect(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/effect/StatusEffect;III)Lnet/sweenus/simplyswords/effect/instance/SimplySwordsStatusEffectInstance;"
+                    target = "Lnet/sweenus/simplyswords/util/HelperMethods;incrementSimplySwordsStatusEffect(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/effect/MobEffect;III)Lnet/sweenus/simplyswords/effect/instance/SimplySwordsStatusEffectInstance;"
             ),
             index = 4
     )

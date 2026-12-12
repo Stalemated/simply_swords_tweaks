@@ -1,10 +1,10 @@
 package com.stalemated.simplytweaks.mixin.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.stalemated.simplytweaks.client.ModernFieldHandler;
 import com.stalemated.simplytweaks.battlestandard.BattleStandardHandler;
-import net.minecraft.client.render.Frustum;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.sweenus.simplyswords.client.renderer.BattleStandardRenderer;
 import net.sweenus.simplyswords.entity.BattleStandardEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +21,7 @@ import static com.stalemated.simplytweaks.client.ModernFieldHandler.EXTRA_CULLIN
 public abstract class BattleStandardRendererMixin {
 
     @ModifyConstant(
-            method = "shouldRender(Lnet/sweenus/simplyswords/entity/BattleStandardEntity;Lnet/minecraft/client/render/Frustum;DDD)Z",
+            method = "shouldRender(Lnet/sweenus/simplyswords/entity/BattleStandardEntity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z",
             constant = @Constant(doubleValue = 6.25)
     )
     private double sst$modifySunfireCullingRadius(double originalValue) {
@@ -29,7 +29,7 @@ public abstract class BattleStandardRendererMixin {
     }
 
     @Inject(
-            method = "shouldRender(Lnet/sweenus/simplyswords/entity/BattleStandardEntity;Lnet/minecraft/client/render/Frustum;DDD)Z",
+            method = "shouldRender(Lnet/sweenus/simplyswords/entity/BattleStandardEntity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z",
             at = @At("RETURN"),
             cancellable = true
     )
@@ -40,10 +40,10 @@ public abstract class BattleStandardRendererMixin {
     }
 
     @Inject(
-            method = "render(Lnet/sweenus/simplyswords/entity/BattleStandardEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
+            method = "render(Lnet/sweenus/simplyswords/entity/BattleStandardEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("TAIL")
     )
-    private void sst$renderField(BattleStandardEntity entity, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
+    private void sst$renderField(BattleStandardEntity entity, float yaw, float tickDelta, PoseStack matrices, MultiBufferSource vertexConsumers, int light, CallbackInfo ci) {
         ModernFieldHandler.renderBattleStandard(entity, matrices, vertexConsumers);
     }
 }

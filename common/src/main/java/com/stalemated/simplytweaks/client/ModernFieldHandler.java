@@ -1,10 +1,10 @@
 package com.stalemated.simplytweaks.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.stalemated.simplytweaks.battlestandard.BattleStandardHandler;
-import net.minecraft.client.render.Frustum;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.Entity;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.world.entity.Entity;
 import net.sweenus.simplyswords.client.renderer.ModernFieldRenderer;
 import net.sweenus.simplyswords.entity.BattleStandardEntity;
 
@@ -34,15 +34,15 @@ public final class ModernFieldHandler {
         return current != null ? current : fallback;
     }
 
-    public static void renderBattleStandard(BattleStandardEntity entity, MatrixStack matrices, VertexConsumerProvider vertexConsumers) {
+    public static void renderBattleStandard(BattleStandardEntity entity, PoseStack matrices, MultiBufferSource vertexConsumers) {
         if (!ModernFieldRenderer.isEnabled()) return;
 
         if ("nullification".equals(entity.getStandardType())) {
-            renderNullification(matrices, vertexConsumers, ((Entity) entity).age);
+            renderNullification(matrices, vertexConsumers, ((Entity) entity).tickCount);
         }
     }
 
-    public static void renderNullification(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int age) {
+    public static void renderNullification(PoseStack matrices, MultiBufferSource vertexConsumers, int age) {
         if (!ModernFieldRenderer.isEnabled()) return;
 
         try {
@@ -58,7 +58,7 @@ public final class ModernFieldHandler {
 
         if ("nullification".equals(entity.getStandardType())) {
             double cullingRadius = BattleStandardHandler.getNullificationAoeRadius() + EXTRA_CULLING_RADIUS;
-            return frustum.isVisible(((Entity) entity).getBoundingBox().expand(cullingRadius, 1.0, cullingRadius));
+            return frustum.isVisible(((Entity) entity).getBoundingBox().inflate(cullingRadius, 1.0, cullingRadius));
         }
 
         return false;

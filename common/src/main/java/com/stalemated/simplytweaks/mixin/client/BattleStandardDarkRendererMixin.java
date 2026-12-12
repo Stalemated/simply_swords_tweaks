@@ -12,7 +12,7 @@ import static com.stalemated.simplytweaks.client.ModernFieldHandler.EXTRA_CULLIN
 public abstract class BattleStandardDarkRendererMixin {
 
     @ModifyConstant(
-            method = "shouldRender(Lnet/sweenus/simplyswords/entity/BattleStandardDarkEntity;Lnet/minecraft/client/render/Frustum;DDD)Z",
+            method = "shouldRender(Lnet/sweenus/simplyswords/entity/BattleStandardDarkEntity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z",
             constant = @Constant(doubleValue = 6.25)
     )
     private double sst$modifyHarbingerCullingRadius(double originalValue) {

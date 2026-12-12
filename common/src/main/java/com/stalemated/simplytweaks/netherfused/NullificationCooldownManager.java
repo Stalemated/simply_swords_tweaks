@@ -2,15 +2,16 @@ package com.stalemated.simplytweaks.netherfused;
 
 import com.stalemated.simplytweaks.config.ConfigManager;
 import com.stalemated.simplytweaks.config.SSTConfig;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+@SuppressWarnings("resource")
 public final class NullificationCooldownManager {
 
     private static final Map<UUID, Long> COOLDOWN_MAP = new ConcurrentHashMap<>();
@@ -18,14 +19,14 @@ public final class NullificationCooldownManager {
 
     private NullificationCooldownManager() {}
 
-    public static boolean isCoolingDown(LivingEntity attacker, StatusEffect originalEffect) {
+    public static boolean isCoolingDown(LivingEntity attacker, MobEffect originalEffect) {
         SSTConfig config = ConfigManager.getActiveConfig();
         if (config == null || !config.nullification_prevent_battle_fatigue) {
-            return attacker.hasStatusEffect(originalEffect);
+            return attacker.hasEffect(originalEffect);
         }
 
-        long currentTime = attacker.getWorld().getTime();
-        Long lastCast = COOLDOWN_MAP.get(attacker.getUuid());
+        long currentTime = attacker.level().getGameTime();
+        Long lastCast = COOLDOWN_MAP.get(attacker.getUUID());
         if (lastCast == null) {
             return false;
         }
@@ -36,17 +37,17 @@ public final class NullificationCooldownManager {
             return true;
         }
 
-        COOLDOWN_MAP.remove(attacker.getUuid());
+        COOLDOWN_MAP.remove(attacker.getUUID());
         return false;
     }
 
-    public static boolean applyCooldown(LivingEntity attacker, StatusEffectInstance effectInstance, Entity source) {
+    public static boolean applyCooldown(LivingEntity attacker, MobEffectInstance effectInstance, Entity source) {
         SSTConfig config = ConfigManager.getActiveConfig();
         if (config == null || !config.nullification_prevent_battle_fatigue) {
-            return attacker.addStatusEffect(effectInstance, source);
+            return attacker.addEffect(effectInstance, source);
         }
 
-        COOLDOWN_MAP.put(attacker.getUuid(), attacker.getWorld().getTime());
+        COOLDOWN_MAP.put(attacker.getUUID(), attacker.level().getGameTime());
         return true;
     }
 }
