@@ -1,0 +1,25 @@
+{
+    "required": true,
+    "package": "com.stalemated.simplytweaks.mixin",
+    "compatibilityLevel": "${mixin_compatibility}",
+    "minVersion": "0.8",
+    "plugin": "com.stalemated.lib.mixin.ConditionalMixinPlugin",
+    "mixins": [
+        "BattleStandardDarkEntityMixin",
+        "BattleStandardEntityMixin",
+        "ElementalVortexEffectMixin",
+        "HelperMethodsMixin",
+        "IcewhisperSwordItemMixin",
+        "LivingEntityMixin",
+        "NullificationPowerMixin",
+        "compat.rebalance.RebalanceDamageMixin"
+    ],
+    "client": [
+        "client.BattleStandardDarkRendererMixin",
+        "client.BattleStandardRendererMixin",
+        "client.ModernFieldRendererMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

@@ -1,0 +1,63 @@
+mod.id = "simply_swords_tweaks"
+mod.name = "Simply Swords Tweaks"
+mod.group = "com.stalemated.simplytweaks"
+mod.artifact = "simply_swords_tweaks"
+mod.version = "2.1.0"
+mod.description = "Adds extra tweaks, settings and bug fixes to Simply Swords."
+mod.author = "Stalemated"
+mod.sources = "https://github.com/Stalemated/simply_swords_tweaks"
+mod.homepage = "https://www.curseforge.com/minecraft/mc-mods/simply-swords-tweaks"
+mod.environment = "both"
+
+deps.fabric_loader = "0.18.4"
+loomx.loom_version = "1.18-SNAPSHOT"
+
+deps.jupiter = "6.1.3"
+deps.slf4j = "2.0.7"
+deps.log4j = "2.19.0"
+
+deps.slib = "4.1.0"
+deps.jankson = "1.2.3"
+
+dev.simplyswords = true
+dev.rebalance = true
+
+publish.modrinth_id = ""
+publish.curseforge_id = ""
+publish.type = "stable"
+publish.modrinth_environment = "client_and_server"
+publish.requires = ["s-lib"]
+publish.optional = ["yacl"]
+
+
+["1.20.1"]
+mod.mc_releases = ["1.20", "1.20.1"]
+deps.yacl = "3.6.6+1.20.1"
+
+[fabric."1.20.1"]
+mod.mc_compat = ">=1.20 <=1.20.1"
+mod.simplyswords_compat = ">=1.70.0-1.20.1"
+deps.fabric_api = "0.92.2+1.20.1"
+deps.modmenu = "7.2.2"
+deps.simplyswords = "maven.modrinth:simply-swords:Tq7tcDiO"
+deps.architectury = "maven.modrinth:architectury-api:WbL7MStR"
+deps.fzzy_config = "maven.modrinth:fzzy-config:qkBkQTfU"
+deps.fabric_language_kotlin = "maven.modrinth:fabric-language-kotlin:ViT4gucI"
+deps.simply_tooltips = "maven.modrinth:simply-tooltips:MAwQRftH"
+deps.rebalance = "maven.modrinth:rebalance:3tK7PkkM"
+deps.necronomicon = "maven.modrinth:necronomicon:bgc6xYvl"
+runtime.simplyswords = ["simplyswords", "architectury", "fzzy_config", "fabric_language_kotlin", "simply_tooltips"]
+runtime.rebalance = ["rebalance", "necronomicon"]
+
+[forge."1.20.1"]
+mod.mc_compat = "[1.20, 1.20.1]"
+mod.simplyswords_compat = "[1.70.0,)"
+deps.forge_loader = "1.20.1-47.4.10"
+deps.mixinextras = "0.5.5"
+deps.simplyswords = "maven.modrinth:simply-swords:Na6e94J1"
+deps.architectury = "maven.modrinth:architectury-api:1MKTLiiG"
+deps.fzzy_config = "maven.modrinth:fzzy-config:7MmXhjWs"
+deps.kotlin_for_forge = "maven.modrinth:kotlin-for-forge:hmeyC41q"
+deps.simply_tooltips = "maven.modrinth:simply-tooltips:s87jNabF"
+deps.rebalance = "maven.modrinth:rebalance:3tK7PkkM"
+runtime.simplyswords = ["simplyswords", "architectury", "fzzy_config", "kotlin_for_forge", "simply_tooltips"]
