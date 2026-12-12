@@ -35,52 +35,39 @@
 
 ## Building from Source
 
-SST depends on **S-Lib**, which must be published to your local Maven repository before compiling.
+Building needs JDK 25, and S-Lib comes from Modrinth's Maven.
 
-#### 1. Clone and Publish S-Lib
-```bash
-git clone https://github.com/Stalemated/s-lib.git
-cd s-lib
-# Publish to maven local
-gradlew.bat publishToMavenLocal # (Windows)
-./gradlew publishToMavenLocal   # (Linux / macOS)
-cd ..
-```
-
-#### 2. Clone SST and Build
 ```bash
 git clone https://github.com/Stalemated/simply_swords_tweaks.git
 cd simply_swords_tweaks
-# Build the mod
 gradlew.bat build # (Windows)
 ./gradlew build   # (Linux / macOS)
 ```
 
-Output JARs will be located in `[loader]/build/libs/`.
+Each loader's JAR is in `versions/1.20.1-<loader>/build/libs/`. `./gradlew buildAndCollect` also copies them to `build/libs/<version>/`.
 
 ---
 
 ## Available Platforms
 
-| Platform | Versions             |
-|----------|----------------------|
-| Fabric   | 1.20.1, 1.21.1 (WIP) |
-| Forge    | 1.20.1               |
-| NeoForge | 1.21.1 (WIP)         |
+| Platform | Versions |
+|----------|----------|
+| Fabric   | 1.20.1   |
+| Forge    | 1.20.1   |
 
 ---
 
 ## Dependencies
 
 - [Simply Swords](https://www.curseforge.com/minecraft/mc-mods/simply-swords) (>= 1.70.0)
-- [S-Lib](https://www.curseforge.com/minecraft/mc-mods/s-lib)
-- [YACL](https://www.curseforge.com/minecraft/mc-mods/yacl)
+- [S-Lib](https://www.curseforge.com/minecraft/mc-mods/s-lib) (>= 4.1.0)
 
 ### Fabric Only
 - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 - [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) (Optional)
 
 ### Optional
+- [YACL](https://www.curseforge.com/minecraft/mc-mods/yacl), for the in-game config screen
 - [ReBalance](https://www.curseforge.com/minecraft/mc-mods/rebalance)
 
 ---
